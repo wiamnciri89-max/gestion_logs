@@ -122,6 +122,7 @@ $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <th>Niveau</th>
                         <th>Message</th>
                         <th>Composant</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -143,6 +144,12 @@ $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <td><?= htmlspecialchars($log['message']) ?></td>
 
                                 <td><?= htmlspecialchars($log['composant'] ?? '') ?></td>
+                                <td>
+                                <a href="details.php?id=<?= $log['id'] ?>"
+                                class="btn btn-sm btn-info">
+                                    Voir détails
+                                </a>
+                            </td>
 
                             </tr>
 
@@ -151,7 +158,7 @@ $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <?php else: ?>
 
                         <tr>
-                            <td colspan="5" class="text-center text-danger py-4">
+                            <td colspan="6" class="text-center text-danger py-4">
                                 Aucun résultat trouvé pour :
                                 <strong><?= htmlspecialchars($recherche) ?></strong>
                             </td>
