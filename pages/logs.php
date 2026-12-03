@@ -213,6 +213,8 @@ $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                         <input type="hidden" name="id" value="<?= htmlspecialchars($log['id']) ?>">
 
+                                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
                                         <button type="submit" class="btn btn-sm btn-outline-danger">
                                             <i class="bi bi-trash"></i> Supprimer
                                         </button>

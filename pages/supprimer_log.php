@@ -10,6 +10,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Vérifier le token CSRF
+$token = $_POST['csrf_token'] ?? '';
+
+if (
+    empty($_SESSION['csrf_token']) ||
+    !hash_equals($_SESSION['csrf_token'], $token)
+) {
+    die("Erreur de sécurité : token CSRF invalide.");
+}
+
 // Récupérer l'identifiant
 $id = $_POST['id'] ?? null;
 
