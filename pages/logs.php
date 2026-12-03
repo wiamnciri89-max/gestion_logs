@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/auth.php';
 
 $recherche = $_GET['recherche'] ?? '';
 $niveau = $_GET['niveau'] ?? '';
@@ -49,6 +50,7 @@ $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <title>Historique des logs</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 
@@ -56,7 +58,16 @@ $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <div class="container mt-5">
 
-        <h1 class="mb-4">Gestion des logs</h1>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1 class="mb-0">Tableau de bord</h1>
+
+            <a href="logout.php" class="btn btn-danger">
+                <i class="bi bi-box-arrow-right"></i>
+                Déconnexion
+            </a>
+
+        </div>
 
         <div class="card shadow-sm">
             <div class="card-header bg-dark text-white">

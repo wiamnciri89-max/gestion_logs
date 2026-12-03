@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/auth.php';
 
 // Récupérer l'identifiant du log dans l'URL
 $id = $_GET['id'] ?? null;
