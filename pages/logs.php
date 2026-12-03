@@ -200,10 +200,21 @@ $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                 <td><?= htmlspecialchars($log['composant'] ?? '') ?></td>
                                 <td>
-                                <a href="details.php?id=<?= $log['id'] ?>" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-eye"></i> Voir détails
-                                </a>
-                            </td>
+                                    <a href="details.php?id=<?= $log['id'] ?>" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Voir détails
+                                    </a>
+                                    <form method="POST" action="supprimer_log.php" class="d-inline"
+                                        onsubmit="return confirm('Voulez-vous vraiment supprimer ce log ?');">
+
+                                        <input type="hidden" name="id" value="<?= htmlspecialchars($log['id']) ?>">
+
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i> Supprimer
+                                        </button>
+
+                                    </form>
+
+                                </td>
 
                             </tr>
 
