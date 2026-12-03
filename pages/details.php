@@ -1,10 +1,11 @@
+
 <?php
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/error_handler.php';
 
-// Récupérer l'identifiant du log dans l'URL
+// Récupérer l'identifiant du log
 $id = $_GET['id'] ?? null;
 
 // Vérifier que l'identifiant est valide
@@ -12,7 +13,7 @@ if (!$id || !ctype_digit($id)) {
     die("Identifiant invalide.");
 }
 
-// Récupérer le log correspondant
+// Récupérer le log
 $sql = "SELECT * FROM logs WHERE id = :id";
 
 $stmt = $pdo->prepare($sql);
@@ -27,6 +28,19 @@ if (!$log) {
     die("Log introuvable.");
 }
 
+// Déterminer la couleur du niveau
+$couleur = 'secondary';
+
+if ($log['niveau'] == 'ERROR') {
+    $couleur = 'danger';
+} elseif ($log['niveau'] == 'WARNING') {
+    $couleur = 'warning';
+} elseif ($log['niveau'] == 'CRITICAL') {
+    $couleur = 'dark';
+} elseif ($log['niveau'] == 'INFO') {
+    $couleur = 'success';
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -37,51 +51,93 @@ if (!$log) {
     <title>Détails du log</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body class="bg-light">
 
     <div class="container mt-5">
 
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Détails du log</h1>
+
+            <a href="logs.php" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i>
+                Retour aux logs
+            </a>
+        </div>
+
         <div class="card shadow-sm">
 
             <div class="card-header bg-dark text-white">
-                Détails du log
+                <i class="bi bi-exclamation-circle"></i>
+                Informations sur l'erreur
             </div>
 
             <div class="card-body">
 
-                <p><strong>ID :</strong>
-                    <?= htmlspecialchars($log['id']) ?>
-                </p>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Identifiant</div>
+                    <div class="col-md-9">
+                        #<?= htmlspecialchars($log['id']) ?>
+                    </div>
+                </div>
 
-                <p><strong>Date :</strong>
-                    <?= htmlspecialchars($log['date_heure']) ?>
-                </p>
+                <hr>
 
-                <p><strong>Niveau :</strong>
-                    <?= htmlspecialchars($log['niveau']) ?>
-                </p>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Date et heure</div>
+                    <div class="col-md-9">
+                        <?= htmlspecialchars($log['date_heure']) ?>
+                    </div>
+                </div>
 
-                <p><strong>Message :</strong>
-                    <?= htmlspecialchars($log['message']) ?>
-                </p>
+                <hr>
 
-                <p><strong>Composant :</strong>
-                    <?= htmlspecialchars($log['composant'] ?? '') ?>
-                </p>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Niveau</div>
+                    <div class="col-md-9">
+                        <span class="badge bg-<?= $couleur ?>">
+                            <?= htmlspecialchars($log['niveau']) ?>
+                        </span>
+                    </div>
+                </div>
 
-                <p><strong>Détails :</strong>
-                    <?= nl2br(htmlspecialchars($log['details'] ?? 'Aucun détail disponible')) ?>
-                </p>
+                <hr>
 
-                <p><strong>Code erreur :</strong>
-                    <?= htmlspecialchars($log['code_erreur'] ?? 'Aucun code') ?>
-                </p>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Composant</div>
+                    <div class="col-md-9">
+                        <?= htmlspecialchars($log['composant'] ?? '') ?>
+                    </div>
+                </div>
 
-                <a href="logs.php" class="btn btn-secondary">
-                    Retour aux logs
-                </a>
+                <hr>
+
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Message</div>
+                    <div class="col-md-9">
+                        <?= nl2br(htmlspecialchars($log['message'])) ?>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Détails techniques</div>
+                    <div class="col-md-9">
+                        <pre class="bg-light border rounded p-3 text-wrap"><?= htmlspecialchars($log['details'] ?? 'Aucun détail disponible') ?></pre>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Code erreur</div>
+                    <div class="col-md-9">
+                        <code><?= htmlspecialchars($log['code_erreur'] ?? 'Aucun code') ?></code>
+                    </div>
+                </div>
 
             </div>
 
