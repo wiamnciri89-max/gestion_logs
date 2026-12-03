@@ -174,15 +174,34 @@ $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                 <td><?= htmlspecialchars($log['date_heure']) ?></td>
 
-                                <td><?= htmlspecialchars($log['niveau']) ?></td>
+                                <td>
+                                    <?php
+                                    $couleur = 'secondary';
 
-                                <td><?= htmlspecialchars($log['message']) ?></td>
+                                    if ($log['niveau'] == 'ERROR') {
+                                        $couleur = 'danger';
+                                    } elseif ($log['niveau'] == 'WARNING') {
+                                        $couleur = 'warning';
+                                    } elseif ($log['niveau'] == 'CRITICAL') {
+                                        $couleur = 'dark';
+                                    } elseif ($log['niveau'] == 'INFO') {
+                                        $couleur = 'success';
+                                    }
+                                    ?>
+
+                                    <span class="badge bg-<?= $couleur ?>">
+                                        <?= htmlspecialchars($log['niveau']) ?>
+                                    </span>
+                                </td>
+
+                                <td style="max-width: 350px; overflow-wrap: break-word;">
+                                    <?= htmlspecialchars($log['message']) ?>
+                                </td>
 
                                 <td><?= htmlspecialchars($log['composant'] ?? '') ?></td>
                                 <td>
-                                <a href="details.php?id=<?= $log['id'] ?>"
-                                class="btn btn-sm btn-info">
-                                    Voir détails
+                                <a href="details.php?id=<?= $log['id'] ?>" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> Voir détails
                                 </a>
                             </td>
 
