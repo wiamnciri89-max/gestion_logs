@@ -22,4 +22,39 @@ function enregistrerLog($niveau, $message, $composant, $details = null, $code_er
     ]);
 }
 
+// Enregistrer automatiquement les erreurs PHP
+set_error_handler(function ($niveau, $message, $fichier, $ligne) {
+
+    // Ignorer les erreurs masquées avec @
+    if (!(error_reporting() & $niveau)) {
+        return false;
+    }
+
+    enregistrerLog(
+        'ERROR',
+        $message,
+        basename($fichier),
+        "Fichier : $fichier | Ligne : $ligne",
+        'PHP_ERROR'
+    );
+
+    return false;
+});
+
+
+// Enregistrer automatiquement les exceptions non interceptées
+set_exception_handler(function ($exception) {
+
+    enregistrerLog(
+        'ERROR',
+        $exception->getMessage(),
+        basename($exception->getFile()),
+        "Fichier : " . $exception->getFile()
+        . " | Ligne : " . $exception->getLine(),
+        'PHP_EXCEPTION'
+    );
+
+    error_log($exception->getMessage());
+});
+
 ?>

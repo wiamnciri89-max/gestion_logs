@@ -1,7 +1,8 @@
 <?php
 
-require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/auth.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/error_handler.php';
 
 // Nombre total de logs
 $total = $pdo->query("SELECT COUNT(*) FROM logs")->fetchColumn();
@@ -40,12 +41,14 @@ $critiques = $pdo->query(
 
      <div class="d-flex align-items-center w-100 mb-4">
 
-    <h1 class="mb-0">Tableau de bord</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Tableau de bord</h1>
 
-    <a href="logout.php" class="btn btn-danger ms-auto">
-        <i class="bi bi-box-arrow-right"></i>
-        Déconnexion
-    </a>
+        <a href="logout.php" class="btn btn-danger">
+            <i class="bi bi-box-arrow-right"></i>
+            Déconnexion
+        </a>
+</div>
 
 </div>
 
