@@ -4,6 +4,11 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/error_handler.php';
 
+// Générer un token CSRF
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $recherche = $_GET['recherche'] ?? '';
 $niveau = $_GET['niveau'] ?? '';
 $periode = $_GET['periode'] ?? '';
